@@ -1,0 +1,84 @@
+/**
+ * AnimateBox.dev — Probe Caret
+ * https://animatebox.dev
+ */
+
+.ab-probe-caret {
+  --ab-pc-color: #f3f1ec;
+  --ab-pc-guess: rgba(243, 241, 236, 0.38);
+  --ab-pc-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-pc-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  --ab-pc-leading: 1.55;
+  --ab-pc-weight: 500;
+  --ab-pc-tracking: 0.01em;
+  --ab-pc-cursor-w: 3px;
+  --ab-pc-cursor-h: 0.7em;
+
+  position: relative;
+  margin: 0;
+  color: var(--ab-pc-color);
+  font-family: var(--ab-pc-font);
+  font-size: var(--ab-pc-size);
+  font-weight: var(--ab-pc-weight);
+  letter-spacing: var(--ab-pc-tracking);
+  line-height: var(--ab-pc-leading);
+}
+
+.ab-probe-caret--lg {
+  --ab-pc-size: clamp(2.4rem, 6vw, 4.2rem);
+  --ab-pc-weight: 600;
+  --ab-pc-leading: 1.12;
+  --ab-pc-tracking: -0.02em;
+}
+
+.ab-probe-caret [data-line] {
+  position: relative;
+  display: block;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.ab-probe-caret [data-line] + [data-line] {
+  margin-top: 0.12em;
+}
+
+.ab-probe-caret .ab-probe-caret__char {
+  opacity: 0;
+}
+
+.ab-probe-caret .ab-probe-caret__typer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.ab-probe-caret .ab-probe-caret__guesses {
+  color: var(--ab-pc-guess);
+}
+
+.ab-probe-caret .ab-probe-caret__cursor {
+  display: inline-block;
+  width: var(--ab-pc-cursor-w);
+  height: var(--ab-pc-cursor-h);
+  margin-left: 0.06em;
+  vertical-align: baseline;
+  background: currentColor;
+}
+
+.ab-probe-caret__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
